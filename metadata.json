@@ -1,0 +1,6 @@
+{
+  "name": "Circe — Visualizador ASCII",
+  "description": "Edit visual interactivo en arte ASCII sincronizado con la música y letra de Circe (Zak Azoury), con 8 escenas reactivas al audio y ojo 3D gótico.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

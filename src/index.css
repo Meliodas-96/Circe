@@ -1,0 +1,26 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: #050505;
+    color: #f2efe9;
+    overflow: hidden;
+    font-family: var(--font-mono);
+  }
+}
+
+/* Estilo limpio para el deslizador de volumen y progreso */
+input[type="range"] {
+  accent-color: #dc143c;
+}
