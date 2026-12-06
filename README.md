@@ -95,8 +95,7 @@ src/
 ├── App.tsx
 └── main.tsx
 public/
-└── audio/        # circe.mp3 (default track)
-docs/             # screenshots used in this README
+└── assets/        # circe.mp3 (default track) First.png (Screenshort)
 ```
 
 ## How it works
