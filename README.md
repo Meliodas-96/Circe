@@ -4,7 +4,7 @@ An interactive visual *edit* that runs in the browser and is drawn **entirely wi
 
 **Live demo:** https://circes.vercel.app/
 
-![CIRCE enter screen](docs/enter-screen.png)
+![CIRCE enter screen](public/assets/First.png)
 
 ---
 
