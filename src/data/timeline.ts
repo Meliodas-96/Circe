@@ -42,7 +42,7 @@ export const TRACK_METADATA = {
   title: 'Circe',
   artist: 'Zak Azoury',
   duration: 132,
-  defaultAudioUrl: '/assets/aistudio/Circe_759228f0.mp3',
+  defaultAudioUrl: '/assets/Circe_759228f0.mp3',
 } as const;
 
 /**
