@@ -94,17 +94,30 @@ export function computeGridMetrics(
   offsetX: number;
   offsetY: number;
 } {
-  const isCompact = viewportWidth < 768;
-  const fontSize = isCompact ? 12 : viewportWidth < 1200 ? 14 : 15;
-  const cellWidth = Math.round(fontSize * 0.68);
-  const cellHeight = Math.round(fontSize * 1.18);
+  const isPhonePortrait = viewportWidth < 520;
+  const isCompactLandscape = viewportHeight < 460 && viewportWidth < 960;
+  const isTablet = viewportWidth >= 520 && viewportWidth < 1024;
 
-  // Cuadrícula nítida y legible al estilo shader Xerox, óptima para 60 FPS constantes
-  const maxCols = isCompact ? 56 : 118;
-  const maxRows = isCompact ? 48 : 50;
+  const fontSize =
+    isPhonePortrait || isCompactLandscape
+      ? 10
+      : isTablet
+        ? 12
+        : viewportWidth < 1280
+          ? 14
+          : 15;
+  const cellWidth = Math.max(6, Math.round(fontSize * 0.66));
+  const cellHeight = Math.max(11, Math.round(fontSize * 1.18));
 
-  const cols = Math.max(34, Math.min(maxCols, Math.floor(viewportWidth / cellWidth)));
-  const rows = Math.max(22, Math.min(maxRows, Math.floor(viewportHeight / cellHeight)));
+  // Crisp, legible Xerox shader grid tuned for steady 60 FPS across phones and desktops
+  const maxCols = isPhonePortrait ? 64 : isCompactLandscape ? 92 : isTablet ? 86 : 118;
+  const maxRows = isPhonePortrait ? 56 : isCompactLandscape ? 32 : 50;
+
+  const minCols = viewportWidth < 340 ? 28 : 34;
+  const minRows = viewportHeight < 280 ? 16 : 22;
+
+  const cols = Math.max(minCols, Math.min(maxCols, Math.floor(viewportWidth / cellWidth)));
+  const rows = Math.max(minRows, Math.min(maxRows, Math.floor(viewportHeight / cellHeight)));
 
   const usedW = cols * cellWidth;
   const usedH = rows * cellHeight;
@@ -115,8 +128,8 @@ export function computeGridMetrics(
     cellWidth,
     cellHeight,
     fontSize,
-    offsetX: Math.floor((viewportWidth - usedW) * 0.5),
-    offsetY: Math.floor((viewportHeight - usedH) * 0.5),
+    offsetX: Math.max(0, Math.floor((viewportWidth - usedW) * 0.5)),
+    offsetY: Math.max(0, Math.floor((viewportHeight - usedH) * 0.5)),
   };
 }
 

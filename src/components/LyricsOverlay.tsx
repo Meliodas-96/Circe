@@ -31,7 +31,7 @@ export function ChapterBanner() {
     <div
       aria-label="Chapter narration"
       data-ui-control="true"
-      className="shrink-0 flex h-7 items-center justify-center border-b border-[#1A1617] bg-[#050505] px-4 overflow-hidden"
+      className="shrink-0 flex h-6 sm:h-7 items-center justify-center border-b border-[#1A1617] bg-[#050505] px-3 sm:px-4 overflow-hidden"
     >
       <AnimatePresence mode="wait">
         <motion.p
@@ -42,7 +42,7 @@ export function ChapterBanner() {
           animate={{ opacity: storyPhase === StoryPhase.Dissolving ? 0.72 : 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: reducedMotion ? 0.08 : 0.3 }}
-          className={`truncate font-mono text-[11px] tracking-[0.08em] transition-colors duration-300 ${
+          className={`truncate font-mono text-[10px] sm:text-[11px] tracking-[0.06em] sm:tracking-[0.08em] transition-colors duration-300 ${
             isNarrationActive ? 'text-[#F2EFE9]' : 'text-[#A89F98]'
           }`}
         >
@@ -65,7 +65,7 @@ export function SubtitleBar() {
       aria-live="polite"
       data-ui-control="true"
       data-testid="subtitle-bar"
-      className="shrink-0 flex min-h-[42px] items-center justify-center border-t border-[#221C1D] bg-[#050505] px-4 py-1.5 text-center"
+      className="shrink-0 flex min-h-[38px] sm:min-h-[42px] items-center justify-center border-t border-[#221C1D] bg-[#050505] px-3 sm:px-4 py-1.5 text-center"
     >
       <AnimatePresence mode="wait">
         {currentLine ? (
@@ -76,7 +76,7 @@ export function SubtitleBar() {
             animate={reducedMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
             exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
             transition={{ duration: reducedMotion ? 0.1 : 0.24, ease: [0.16, 1, 0.3, 1] }}
-            className="font-mono text-sm sm:text-base md:text-lg font-semibold tracking-wide text-[#F2EFE9] leading-snug"
+            className="max-w-full font-mono text-[13px] sm:text-base md:text-lg font-semibold tracking-wide text-[#F2EFE9] leading-snug text-balance"
           >
             {currentLine.text.split(' ').map((word, wordIdx) => {
               const accent = isAccentWord(word, currentLine.accentWords);

@@ -82,8 +82,8 @@ export function useAsciiRenderer({
 
     const rebuildSurface = (): void => {
       const rect = canvas.getBoundingClientRect();
-      const width = Math.max(320, Math.floor(rect.width || window.innerWidth));
-      const height = Math.max(240, Math.floor(rect.height || window.innerHeight));
+      const width = Math.max(200, Math.floor(rect.width || window.innerWidth));
+      const height = Math.max(160, Math.floor(rect.height || window.innerHeight));
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
       canvas.width = Math.floor(width * dpr);

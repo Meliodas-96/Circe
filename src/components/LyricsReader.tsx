@@ -69,14 +69,14 @@ export function LyricsReader() {
       animate={reducedMotion ? { opacity: 1 } : { opacity: 1, x: 0 }}
       exit={reducedMotion ? { opacity: 0 } : { opacity: 0, x: 24 }}
       transition={{ duration: reducedMotion ? 0.12 : 0.22, ease: [0.16, 1, 0.3, 1] }}
-      className="absolute inset-0 z-30 lg:relative lg:inset-auto lg:w-[370px] shrink-0 flex h-full flex-col border-l border-[#2B2425] bg-[#060505] text-[#F2EFE9]"
+      className="absolute inset-0 z-30 lg:relative lg:inset-auto lg:w-[370px] shrink-0 flex h-full flex-col lg:border-l border-[#2B2425] bg-[#060505] text-[#F2EFE9]"
     >
       {/* Reader header */}
-      <div className="flex items-center justify-between gap-4 border-b border-[#221D1E] px-5 py-4">
+      <div className="flex items-center justify-between gap-3 border-b border-[#221D1E] px-4 sm:px-5 py-3 sm:py-4">
         <div className="min-w-0">
           <div className="flex items-center gap-2">
             <BookOpen className="h-4 w-4 text-[#DC143C] shrink-0" aria-hidden="true" />
-            <h2 className="font-serif text-xl font-semibold tracking-[0.12em] text-[#F2EFE9]">
+            <h2 className="font-serif text-lg sm:text-xl font-semibold tracking-[0.12em] text-[#F2EFE9]">
               LYRICS
             </h2>
           </div>
@@ -89,14 +89,14 @@ export function LyricsReader() {
           type="button"
           onClick={toggleLyricsReader}
           aria-label="Close lyrics reader"
-          className="inline-flex h-9 w-9 items-center justify-center border border-[#2F2829] text-[#C9C1B9] transition-colors duration-150 hover:border-[#DC143C] hover:text-[#F2EFE9] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F2EFE9] shrink-0 cursor-pointer"
+          className="inline-flex h-11 w-11 sm:h-9 sm:w-9 items-center justify-center border border-[#2F2829] text-[#C9C1B9] transition-colors duration-150 hover:border-[#DC143C] hover:text-[#F2EFE9] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F2EFE9] shrink-0 cursor-pointer"
         >
           <X className="h-4 w-4" aria-hidden="true" />
         </button>
       </div>
 
       {/* Scrollable chapter-grouped lyrics */}
-      <div className="flex-1 overflow-y-auto px-5 py-4 space-y-6">
+      <div className="flex-1 overflow-y-auto overscroll-contain px-4 sm:px-5 py-4 space-y-6">
         {groupedChapters.map((group) => (
           <section key={group.key} aria-label={group.label}>
             <div className="mb-2.5 flex items-baseline justify-between gap-2 border-b border-[#1E191A] pb-1.5">
@@ -118,7 +118,7 @@ export function LyricsReader() {
                     type="button"
                     onClick={() => requestSeek(line.time + 0.05)}
                     aria-current={isActive ? 'true' : undefined}
-                    className={`flex w-full items-baseline gap-3 border-l-2 px-3 py-2 text-left font-mono transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#F2EFE9] ${
+                    className={`flex min-h-[44px] w-full items-center gap-3 border-l-2 px-3 py-2.5 sm:py-2 text-left font-mono transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#F2EFE9] ${
                       isActive
                         ? 'border-[#DC143C] bg-[#160B0D] text-[#F2EFE9]'
                         : 'border-transparent bg-transparent text-[#BEB6AE] hover:border-[#4A3A3D] hover:bg-[#110E0F] hover:text-[#F2EFE9]'
@@ -132,7 +132,7 @@ export function LyricsReader() {
                       {formatTime(line.time)}
                     </span>
                     <span
-                      className={`text-xs sm:text-[13px] leading-relaxed ${
+                      className={`text-[13px] leading-relaxed ${
                         isActive ? 'font-semibold text-[#F2EFE9]' : 'font-normal'
                       }`}
                     >
@@ -147,8 +147,8 @@ export function LyricsReader() {
       </div>
 
       {/* Footer guidance */}
-      <div className="border-t border-[#221D1E] bg-[#090808] px-5 py-2.5 font-mono text-[11px] text-[#8E857E]">
-        Click any lyric line to jump straight to that moment.
+      <div className="border-t border-[#221D1E] bg-[#090808] px-4 sm:px-5 py-2.5 font-mono text-[11px] text-[#8E857E]">
+        Tap or click any lyric line to jump straight to that moment.
       </div>
     </motion.aside>
   );

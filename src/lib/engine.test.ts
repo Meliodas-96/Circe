@@ -33,6 +33,8 @@ import {
 } from './storyStateMachine';
 import { SceneManager } from '../scenes/SceneManager';
 import { SceneFrameContext } from '../scenes/types';
+import { computeGridMetrics } from './glyphAtlas';
+import { computeSceneViewport } from './viewport';
 
 test('getActiveLyricIndex resolves intro, exact cue timestamps, and final line', () => {
   assert.equal(getActiveLyricIndex(0), -1);
@@ -221,4 +223,37 @@ test('dissolveTextToAscii and applyNarrationDissolve produce safe bounded ASCII 
     assert.ok(grid.colors[i] < PALETTE_HEX.length);
   }
 });
+
+test('computeSceneViewport preserves desktop scale and zooms out smoothly on portrait mobile grids', () => {
+  // Desktop 118x42 grid: aspect ~1.57 -> zoom remains 1
+  const desktop = computeSceneViewport(118, 42, 0.56, 1.14);
+  assert.equal(desktop.zoom, 1);
+  assert.equal(desktop.isPortrait, false);
+  assert.ok(desktop.xScale > 1.4);
+  assert.equal(desktop.yScale, 1);
+
+  // Portrait phone 55x50 grid (390x620 stage): aspect ~0.616 -> zooms out so full 3D eye fits
+  const portrait = computeSceneViewport(55, 50, 0.56, 1.14);
+  assert.equal(portrait.isPortrait, true);
+  assert.ok(portrait.zoom > 1.5);
+  assert.ok(Math.abs(portrait.xScale - 1.14) < 0.01);
+  assert.equal(portrait.yScale, portrait.zoom);
+});
+
+test('computeGridMetrics adapts font size and density cleanly for portrait, landscape mobile, and desktop', () => {
+  const portrait = computeGridMetrics(390, 620);
+  assert.equal(portrait.fontSize, 10);
+  assert.ok(portrait.cols >= 48 && portrait.cols <= 64);
+  assert.ok(portrait.rows >= 40 && portrait.rows <= 56);
+  assert.ok(portrait.offsetX >= 0 && portrait.offsetY >= 0);
+
+  const landscapePhone = computeGridMetrics(844, 240);
+  assert.equal(landscapePhone.fontSize, 10);
+  assert.ok(landscapePhone.rows >= 16 && landscapePhone.rows <= 32);
+
+  const desktop = computeGridMetrics(1440, 740);
+  assert.equal(desktop.fontSize, 15);
+  assert.ok(desktop.cols >= 100 && desktop.cols <= 118);
+});
+
 

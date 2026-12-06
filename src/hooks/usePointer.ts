@@ -63,15 +63,27 @@ export function usePointer(): UsePointerReturn {
     };
 
     const handlePointerMove = (event: PointerEvent): void => {
+      if (!event.isPrimary) {
+        return;
+      }
+      if (event.pointerType === 'touch') {
+        const target = event.target as HTMLElement | null;
+        if (target && target.closest('[data-ui-control="true"]')) {
+          return;
+        }
+      }
       updateFromClient(event.clientX, event.clientY);
     };
 
     const handlePointerDown = (event: PointerEvent): void => {
-      updateFromClient(event.clientX, event.clientY);
+      if (!event.isPrimary) {
+        return;
+      }
       const target = event.target as HTMLElement | null;
       if (target && target.closest('[data-ui-control="true"]')) {
         return;
       }
+      updateFromClient(event.clientX, event.clientY);
       const p = pointerRef.current;
       p.isDown = true;
       p.clickPulse = 1;

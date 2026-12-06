@@ -11,16 +11,35 @@
   #root {
     width: 100%;
     height: 100%;
+    height: 100dvh;
     margin: 0;
     padding: 0;
     background-color: #050505;
     color: #f2efe9;
     overflow: hidden;
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
     font-family: var(--font-mono);
   }
+}
+
+/* Safe-area helpers for notched mobile screens */
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.px-safe {
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
 }
 
 /* Estilo limpio para el deslizador de volumen y progreso */
 input[type="range"] {
   accent-color: #dc143c;
+  touch-action: none;
 }
+

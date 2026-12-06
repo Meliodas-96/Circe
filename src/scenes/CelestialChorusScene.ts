@@ -7,6 +7,7 @@
 import { AsciiGrid, clearAsciiGrid, setAsciiCell } from '../lib/asciiGrid';
 import { ASCII_RAMPS, PaletteColor, intensityToCharCode } from '../lib/ramps';
 import { clamp, fbm2D, hash2D, sdCircle, sdSegment } from '../lib/noise';
+import { computeSceneViewport } from '../lib/viewport';
 import { AsciiScene, SceneEffectHints, SceneFrameContext } from './types';
 
 export class CelestialChorusScene implements AsciiScene {
@@ -26,7 +27,7 @@ export class CelestialChorusScene implements AsciiScene {
     clearAsciiGrid(grid);
     const cols = grid.cols;
     const rows = grid.rows;
-    const aspect = (cols / Math.max(1, rows)) * 0.55;
+    const { xScale, yScale } = computeSceneViewport(cols, rows, 0.55, 1.05);
     const t = this.orbitPhase;
     const bass = ctx.audio.bass;
     const flare = ctx.pointer.clickPulse;
@@ -46,9 +47,9 @@ export class CelestialChorusScene implements AsciiScene {
     const moonRadius = 0.32 + bass * 0.04;
 
     for (let row = 0; row < rows; row++) {
-      const ny = (row / Math.max(1, rows - 1)) * 2 - 1;
+      const ny = ((row / Math.max(1, rows - 1)) * 2 - 1) * yScale;
       for (let col = 0; col < cols; col++) {
-        const nx = ((col / Math.max(1, cols - 1)) * 2 - 1) * aspect;
+        const nx = ((col / Math.max(1, cols - 1)) * 2 - 1) * xScale;
 
         // 1. Two reaching human silhouettes at the horizon ("I fell in your arms")
         if (ny > 0.28) {
@@ -140,7 +141,10 @@ export class CelestialChorusScene implements AsciiScene {
         const ellipseDist = Math.abs(Math.hypot(rotX * 0.72, rotY * 2.45) - (0.86 + bass * 0.05));
         const ring = Math.exp(-ellipseDist * 26) * 0.9;
 
-        const shockDist = Math.hypot(nx - ctx.pointer.clickX * aspect, ny - ctx.pointer.clickY);
+        const shockDist = Math.hypot(
+          nx - ctx.pointer.clickX * xScale,
+          ny - ctx.pointer.clickY * yScale,
+        );
         const shock =
           ctx.pointer.shockRadius < 2.2
             ? Math.exp(-Math.abs(shockDist - ctx.pointer.shockRadius) * 18) *

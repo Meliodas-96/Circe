@@ -45,6 +45,7 @@ export function useAudioAnalyser(): UseAudioAnalyserReturn {
     const audio = new Audio();
     audio.crossOrigin = 'anonymous';
     audio.preload = 'auto';
+    audio.setAttribute('playsinline', 'true');
     audio.src = usePlayerStore.getState().audioUrl;
     audio.volume = usePlayerStore.getState().volume;
     audio.muted = usePlayerStore.getState().isMuted;

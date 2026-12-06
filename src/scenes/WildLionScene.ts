@@ -7,6 +7,7 @@
 import { AsciiGrid, clearAsciiGrid, setAsciiCell } from '../lib/asciiGrid';
 import { ASCII_RAMPS, PaletteColor, intensityToCharCode } from '../lib/ramps';
 import { clamp, fbm2D, hash1D, sdBox, sdCircle, sdSegment } from '../lib/noise';
+import { computeSceneViewport } from '../lib/viewport';
 import { AsciiScene, SceneEffectHints, SceneFrameContext } from './types';
 
 export class WildLionScene implements AsciiScene {
@@ -26,7 +27,7 @@ export class WildLionScene implements AsciiScene {
     clearAsciiGrid(grid);
     const cols = grid.cols;
     const rows = grid.rows;
-    const aspect = (cols / Math.max(1, rows)) * 0.55;
+    const { xScale, yScale } = computeSceneViewport(cols, rows, 0.55, 1.05);
     const t = this.roarPhase;
     const bass = ctx.audio.bass;
     const autoRoar = Math.pow(Math.sin(t * 1.15) * 0.5 + 0.5, 2) * 0.38;
@@ -41,9 +42,9 @@ export class WildLionScene implements AsciiScene {
 
     // 1. Escultura del león + melena radial en llamas (elevada ligeramente sobre la letra)
     for (let row = 0; row < rows; row++) {
-      const ny = (row / Math.max(1, rows - 1)) * 2 - 1 + 0.08;
+      const ny = ((row / Math.max(1, rows - 1)) * 2 - 1) * yScale + 0.08;
       for (let col = 0; col < cols; col++) {
-        const nx = ((col / Math.max(1, cols - 1)) * 2 - 1) * aspect;
+        const nx = ((col / Math.max(1, cols - 1)) * 2 - 1) * xScale;
         const px = nx - shiftX;
         const py = ny - shiftY;
 

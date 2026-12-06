@@ -9,6 +9,7 @@
 import { AsciiGrid, clearAsciiGrid, setAsciiCell } from '../lib/asciiGrid';
 import { ASCII_RAMPS, PaletteColor, intensityToCharCode } from '../lib/ramps';
 import { clamp, fbm2D, hash1D, lerp, smoothstep } from '../lib/noise';
+import { computeSceneViewport } from '../lib/viewport';
 import { AsciiScene, SceneEffectHints, SceneFrameContext } from './types';
 
 export class FeverEyeScene implements AsciiScene {
@@ -94,7 +95,7 @@ export class FeverEyeScene implements AsciiScene {
     clearAsciiGrid(grid);
     const cols = grid.cols;
     const rows = grid.rows;
-    const aspect = (cols / Math.max(1, rows)) * 0.56;
+    const { xScale, yScale } = computeSceneViewport(cols, rows, 0.56, 1.14);
     const t = ctx.reducedMotion ? ctx.time * 0.25 : ctx.time;
     const bass = ctx.audio.bass;
     const fever = clamp(0.45 + ctx.audio.energy * 0.65 + ctx.pointer.clickPulse * 0.7, 0.35, 1.3);
@@ -127,9 +128,9 @@ export class FeverEyeScene implements AsciiScene {
     const sphereRadius = 0.76;
 
     for (let row = 0; row < rows; row++) {
-      const ny = (row / Math.max(1, rows - 1)) * 2 - 1 + 0.09;
+      const ny = ((row / Math.max(1, rows - 1)) * 2 - 1) * yScale + 0.09;
       for (let col = 0; col < cols; col++) {
-        const nx = ((col / Math.max(1, cols - 1)) * 2 - 1) * aspect;
+        const nx = ((col / Math.max(1, cols - 1)) * 2 - 1) * xScale;
 
         // Forma almendrada gótica de los párpados superior e inferior
         const normEyeX = nx / eyeHalfW;

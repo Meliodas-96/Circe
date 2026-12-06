@@ -95,22 +95,22 @@ export function CalibrateMode({ getExactTime }: CalibrateModeProps) {
       animate={{ opacity: 1, x: 0 }}
       exit={{ opacity: 0, x: 24 }}
       transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-      className="fixed right-4 top-16 bottom-24 z-30 flex w-[calc(100vw-2rem)] max-w-md flex-col border border-[#2D2828] bg-[#080707]/96 p-4"
+      className="fixed inset-x-3 top-14 bottom-[102px] sm:inset-auto sm:right-4 sm:top-16 sm:bottom-24 z-30 flex sm:w-[420px] flex-col border border-[#2D2828] bg-[#080707]/96 p-3.5 sm:p-4"
     >
       <div className="flex items-start justify-between gap-3 border-b border-[#242020] pb-3">
-        <div>
+        <div className="min-w-0">
           <h2 className="font-mono text-sm font-semibold text-[#F2EFE9]">
             Calibrate Lyrics
           </h2>
-          <p className="mt-1 font-mono text-xs text-[#9C938C] tabular-nums">
-            {recordedCount} / {totalLines} lines stamped · Press Space at the start of each line
+          <p className="mt-1 font-mono text-[11px] sm:text-xs text-[#9C938C] tabular-nums">
+            {recordedCount} / {totalLines} stamped · Tap button or press Space
           </p>
         </div>
         <button
           type="button"
           onClick={toggleCalibrateMode}
           aria-label="Close calibrate mode"
-          className="inline-flex h-8 w-8 items-center justify-center text-[#A89F98] hover:text-[#F2EFE9] cursor-pointer focus-visible:outline-2 focus-visible:outline-[#F2EFE9]"
+          className="inline-flex h-11 w-11 sm:h-8 sm:w-8 shrink-0 items-center justify-center border border-[#2A2424] sm:border-transparent text-[#A89F98] hover:text-[#F2EFE9] cursor-pointer focus-visible:outline-2 focus-visible:outline-[#F2EFE9]"
         >
           <X className="h-4 w-4" aria-hidden="true" />
         </button>
@@ -129,7 +129,7 @@ export function CalibrateMode({ getExactTime }: CalibrateModeProps) {
             <button
               type="button"
               onClick={stampCurrentLine}
-              className="mt-3 w-full border border-[#DC143C] bg-[#DC143C] px-3 py-2 font-mono text-xs font-semibold text-[#F2EFE9] transition-colors hover:bg-[#E11D48] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F2EFE9]"
+              className="mt-3 min-h-[48px] sm:min-h-[40px] w-full border border-[#DC143C] bg-[#DC143C] px-3 py-2.5 font-mono text-xs font-semibold text-[#F2EFE9] transition-colors hover:bg-[#E11D48] active:bg-[#BE123C] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F2EFE9]"
             >
               Stamp Line Now (Space)
             </button>
@@ -143,13 +143,13 @@ export function CalibrateMode({ getExactTime }: CalibrateModeProps) {
       </div>
 
       {/* Toolbar actions */}
-      <div className="mt-3 flex items-center justify-between gap-2">
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={undoCalibratedTime}
             disabled={recordedCount === 0}
-            className="inline-flex items-center gap-1.5 border border-[#2E2929] px-2.5 py-1.5 font-mono text-xs text-[#C9C1B9] hover:border-[#F2EFE9] hover:text-[#F2EFE9] disabled:opacity-40 cursor-pointer whitespace-nowrap"
+            className="inline-flex min-h-[44px] sm:min-h-0 items-center gap-1.5 border border-[#2E2929] px-3 sm:px-2.5 py-1.5 font-mono text-xs text-[#C9C1B9] hover:border-[#F2EFE9] hover:text-[#F2EFE9] disabled:opacity-40 cursor-pointer whitespace-nowrap"
           >
             <Undo2 className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Undo</span>
@@ -158,7 +158,7 @@ export function CalibrateMode({ getExactTime }: CalibrateModeProps) {
             type="button"
             onClick={resetCalibratedTimes}
             disabled={recordedCount === 0}
-            className="inline-flex items-center gap-1.5 border border-[#2E2929] px-2.5 py-1.5 font-mono text-xs text-[#C9C1B9] hover:border-[#DC143C] hover:text-[#F2EFE9] disabled:opacity-40 cursor-pointer whitespace-nowrap"
+            className="inline-flex min-h-[44px] sm:min-h-0 items-center gap-1.5 border border-[#2E2929] px-3 sm:px-2.5 py-1.5 font-mono text-xs text-[#C9C1B9] hover:border-[#DC143C] hover:text-[#F2EFE9] disabled:opacity-40 cursor-pointer whitespace-nowrap"
           >
             <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Reset</span>
@@ -168,7 +168,7 @@ export function CalibrateMode({ getExactTime }: CalibrateModeProps) {
         <button
           type="button"
           onClick={() => void handleCopy()}
-          className="inline-flex items-center gap-1.5 border border-[#DC143C] px-3 py-1.5 font-mono text-xs text-[#F2EFE9] hover:bg-[#DC143C] cursor-pointer whitespace-nowrap"
+          className="inline-flex min-h-[44px] sm:min-h-0 items-center gap-1.5 border border-[#DC143C] px-3 py-1.5 font-mono text-xs text-[#F2EFE9] hover:bg-[#DC143C] cursor-pointer whitespace-nowrap"
         >
           {copied ? (
             <>
@@ -185,7 +185,7 @@ export function CalibrateMode({ getExactTime }: CalibrateModeProps) {
       </div>
 
       {/* Timestamp list or final export snippet */}
-      <div className="mt-3 flex-1 overflow-y-auto border border-[#221E1E] bg-[#050505] p-2.5 font-mono text-[11px]">
+      <div className="mt-3 flex-1 overflow-y-auto overscroll-contain border border-[#221E1E] bg-[#050505] p-2.5 font-mono text-[11px]">
         {isComplete ? (
           <pre
             data-testid="calibrated-export"

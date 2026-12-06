@@ -150,7 +150,7 @@ export default function App() {
       data-scene={activeSceneId}
       data-story-phase={storyPhase}
       data-chapter={storyCueIndex}
-      className="relative flex h-screen w-screen flex-col overflow-hidden bg-[#050505] text-[#F2EFE9]"
+      className="relative flex h-dvh w-full flex-col overflow-hidden bg-[#050505] text-[#F2EFE9]"
     >
       {/* Top navigation & slim chapter narration bar (outside canvas — zero overlap) */}
       {showStageChrome && <TopBar />}

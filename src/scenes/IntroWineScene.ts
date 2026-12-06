@@ -8,6 +8,7 @@
 import { AsciiGrid, clearAsciiGrid, setAsciiCell } from '../lib/asciiGrid';
 import { ASCII_RAMPS, PaletteColor, intensityToCharCode } from '../lib/ramps';
 import { clamp, fbm2D, hash1D, sdBox, sdSegment } from '../lib/noise';
+import { computeSceneViewport } from '../lib/viewport';
 import { AsciiScene, SceneEffectHints, SceneFrameContext } from './types';
 
 interface WineDrop {
@@ -88,7 +89,7 @@ export class IntroWineScene implements AsciiScene {
     clearAsciiGrid(grid);
     const cols = grid.cols;
     const rows = grid.rows;
-    const aspect = (cols / Math.max(1, rows)) * 0.56;
+    const { xScale, yScale } = computeSceneViewport(cols, rows, 0.56, 0.72);
     const t = ctx.reducedMotion ? ctx.time * 0.25 : ctx.time;
     const bass = ctx.audio.bass;
 
@@ -100,14 +101,17 @@ export class IntroWineScene implements AsciiScene {
 
     for (let row = 0; row < rows; row++) {
       const v = row / Math.max(1, rows - 1);
-      const ny = v * 2 - 1 + 0.05;
+      const ny = (v * 2 - 1) * yScale + 0.05;
 
       for (let col = 0; col < cols; col++) {
         const u = col / Math.max(1, cols - 1);
-        const nx = (u * 2 - 1) * aspect;
+        const nx = (u * 2 - 1) * xScale;
 
         // Expanding click/autonomous shockwave ring
-        const shockDist = Math.hypot(nx - ctx.pointer.clickX * aspect, ny - ctx.pointer.clickY);
+        const shockDist = Math.hypot(
+          nx - ctx.pointer.clickX * xScale,
+          ny - ctx.pointer.clickY * yScale,
+        );
         const shockWave =
           ctx.pointer.shockRadius < 2.2
             ? Math.exp(-Math.abs(shockDist - ctx.pointer.shockRadius) * 20) *

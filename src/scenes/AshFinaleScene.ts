@@ -7,6 +7,7 @@
 import { AsciiGrid, clearAsciiGrid, setAsciiCell } from '../lib/asciiGrid';
 import { ASCII_RAMPS, PaletteColor, intensityToCharCode } from '../lib/ramps';
 import { clamp, fbm2D, hash1D, hash2D, lerp, smoothstep } from '../lib/noise';
+import { computeSceneViewport } from '../lib/viewport';
 import { AsciiScene, SceneEffectHints, SceneFrameContext } from './types';
 
 interface AshParticle {
@@ -73,7 +74,7 @@ export class AshFinaleScene implements AsciiScene {
     clearAsciiGrid(grid);
     const cols = grid.cols;
     const rows = grid.rows;
-    const aspect = (cols / Math.max(1, rows)) * 0.56;
+    const { xScale, yScale } = computeSceneViewport(cols, rows, 0.56, 1.02);
     const t = ctx.reducedMotion ? ctx.time * 0.25 : ctx.time;
     const decay = clamp(ctx.sceneProgress, 0, 1);
 
@@ -85,9 +86,9 @@ export class AshFinaleScene implements AsciiScene {
 
     // 1. Dying lunar eye shedding crimson tears while crumbling into rising ash
     for (let row = 0; row < rows; row++) {
-      const ny = (row / Math.max(1, rows - 1)) * 2 - 1 + 0.12;
+      const ny = ((row / Math.max(1, rows - 1)) * 2 - 1) * yScale + 0.12;
       for (let col = 0; col < cols; col++) {
-        const nx = ((col / Math.max(1, cols - 1)) * 2 - 1) * aspect;
+        const nx = ((col / Math.max(1, cols - 1)) * 2 - 1) * xScale;
 
         const crumble = fbm2D(nx * 3.8 + t * 0.22, ny * 3.8 + t * 0.42, 2);
         const erosionThreshold = decay * 0.56 + (ny + 1) * 0.11;

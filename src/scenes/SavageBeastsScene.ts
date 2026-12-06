@@ -7,6 +7,7 @@
 import { AsciiGrid, clearAsciiGrid, setAsciiCell } from '../lib/asciiGrid';
 import { ASCII_RAMPS, PaletteColor, intensityToCharCode } from '../lib/ramps';
 import { clamp, fbm2D, lerp, sdCircle, sdSegment } from '../lib/noise';
+import { computeSceneViewport } from '../lib/viewport';
 import { AsciiScene, SceneEffectHints, SceneFrameContext } from './types';
 
 interface BeastActor {
@@ -123,7 +124,7 @@ export class SavageBeastsScene implements AsciiScene {
     clearAsciiGrid(grid);
     const cols = grid.cols;
     const rows = grid.rows;
-    const aspect = (cols / Math.max(1, rows)) * 0.56;
+    const { xScale, yScale } = computeSceneViewport(cols, rows, 0.56, 1.15);
     const t = this.marchPhase;
     const bass = ctx.audio.bass;
 
@@ -139,9 +140,9 @@ export class SavageBeastsScene implements AsciiScene {
     );
 
     for (let row = 0; row < rows; row++) {
-      const ny = (row / Math.max(1, rows - 1)) * 2 - 1;
+      const ny = ((row / Math.max(1, rows - 1)) * 2 - 1) * yScale;
       for (let col = 0; col < cols; col++) {
-        const nx = ((col / Math.max(1, cols - 1)) * 2 - 1) * aspect;
+        const nx = ((col / Math.max(1, cols - 1)) * 2 - 1) * xScale;
 
         // 1. Circe's Gothic Crown Sigil floating above the pack
         const cx = nx - commandX;

@@ -7,6 +7,7 @@
 import { AsciiGrid, clearAsciiGrid, setAsciiCell } from '../lib/asciiGrid';
 import { ASCII_RAMPS, PaletteColor, intensityToCharCode } from '../lib/ramps';
 import { clamp, fbm2D, lerp, sdCircle, sdSegment, smin } from '../lib/noise';
+import { computeSceneViewport } from '../lib/viewport';
 import { AsciiScene, SceneEffectHints, SceneFrameContext } from './types';
 
 export class FleshMorphScene implements AsciiScene {
@@ -26,7 +27,7 @@ export class FleshMorphScene implements AsciiScene {
     clearAsciiGrid(grid);
     const cols = grid.cols;
     const rows = grid.rows;
-    const aspect = (cols / Math.max(1, rows)) * 0.55;
+    const { xScale, yScale } = computeSceneViewport(cols, rows, 0.55, 0.92);
     const t = this.pulsePhase;
 
     // Metamorphosis factor [0 = human, 1 = horned beast] with autonomous breathing surge
@@ -43,9 +44,9 @@ export class FleshMorphScene implements AsciiScene {
     const tiltY = ctx.pointer.smoothY * 0.1;
 
     for (let row = 0; row < rows; row++) {
-      const ny = (row / Math.max(1, rows - 1)) * 2 - 1 + 0.08;
+      const ny = ((row / Math.max(1, rows - 1)) * 2 - 1) * yScale + 0.08;
       for (let col = 0; col < cols; col++) {
-        const nx = ((col / Math.max(1, cols - 1)) * 2 - 1) * aspect;
+        const nx = ((col / Math.max(1, cols - 1)) * 2 - 1) * xScale;
         const px = nx - tiltX;
         const py = ny - tiltY;
         const ax = Math.abs(px);

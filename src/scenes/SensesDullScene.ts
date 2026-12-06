@@ -7,6 +7,7 @@
 import { AsciiGrid, clearAsciiGrid, setAsciiCell } from '../lib/asciiGrid';
 import { ASCII_RAMPS, PaletteColor, intensityToCharCode } from '../lib/ramps';
 import { clamp, fbm2D, hash2D } from '../lib/noise';
+import { computeSceneViewport } from '../lib/viewport';
 import { AsciiScene, SceneEffectHints, SceneFrameContext } from './types';
 
 export class SensesDullScene implements AsciiScene {
@@ -26,26 +27,29 @@ export class SensesDullScene implements AsciiScene {
     clearAsciiGrid(grid);
     const cols = grid.cols;
     const rows = grid.rows;
-    const aspect = (cols / Math.max(1, rows)) * 0.56;
+    const { xScale, yScale } = computeSceneViewport(cols, rows, 0.56, 0.85);
     const t = this.driftPhase;
     const degradation = clamp(0.25 + ctx.sceneProgress * 0.65 + ctx.audio.bass * 0.2, 0.2, 1);
 
     for (let row = 0; row < rows; row++) {
-      const ny = (row / Math.max(1, rows - 1)) * 2 - 1;
+      const ny = ((row / Math.max(1, rows - 1)) * 2 - 1) * yScale;
       // Deriva horizontal de líneas que se deshilachan como fotocopia movida
       const lineDrift =
         Math.sin(ny * 7.5 + t * 1.4) * 0.14 * degradation +
         (hash2D(row, Math.floor(t * 6)) - 0.5) * 0.08 * ctx.audio.treble;
 
       for (let col = 0; col < cols; col++) {
-        const nx = ((col / Math.max(1, cols - 1)) * 2 - 1) * aspect;
-        const dx = nx - ctx.pointer.smoothX * aspect;
-        const dy = ny - ctx.pointer.smoothY;
+        const nx = ((col / Math.max(1, cols - 1)) * 2 - 1) * xScale;
+        const dx = nx - ctx.pointer.smoothX * xScale;
+        const dy = ny - ctx.pointer.smoothY * yScale;
         const pointerDist = Math.hypot(dx, dy);
 
         // Local gravitational blur lens enhanced by pointer movement speed
         const localBlur = Math.exp(-pointerDist * pointerDist * (4.8 - ctx.pointer.speed * 1.8));
-        const shockDist = Math.hypot(nx - ctx.pointer.clickX * aspect, ny - ctx.pointer.clickY);
+        const shockDist = Math.hypot(
+          nx - ctx.pointer.clickX * xScale,
+          ny - ctx.pointer.clickY * yScale,
+        );
         const shockWave =
           ctx.pointer.shockRadius < 2.2
             ? Math.exp(-Math.abs(shockDist - ctx.pointer.shockRadius) * 18) *
