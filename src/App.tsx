@@ -6,6 +6,7 @@
 
 import { useCallback, useEffect } from 'react';
 import { AnimatePresence } from 'motion/react';
+import { SpeedInsights } from '@vercel/speed-insights/react';
 import { AsciiCanvas } from './components/AsciiCanvas';
 import { EnterScreen } from './components/EnterScreen';
 import { EndScreen } from './components/EndScreen';
@@ -152,6 +153,7 @@ export default function App() {
       data-chapter={storyCueIndex}
       className="relative flex h-dvh w-full flex-col overflow-hidden bg-[#050505] text-[#F2EFE9]"
     >
+      <SpeedInsights />
       {/* Top navigation & slim chapter narration bar (outside canvas — zero overlap) */}
       {showStageChrome && <TopBar />}
       {showStageChrome && <ChapterBanner />}
